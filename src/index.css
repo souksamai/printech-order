@@ -1,0 +1,270 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Noto Sans Lao", "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Custom transitions and printing rules */
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.2s ease-out forwards;
+  }
+  .animate-zoom-in {
+    animation: zoomIn 0.15s ease-out forwards;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Modern sleek custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.45);
+}
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes zoomIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Hide everything except shipping-sticker and print-root-container during print */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #shipping-sticker, #shipping-sticker *,
+  #print-root-container, #print-root-container * {
+    visibility: visible;
+  }
+  #shipping-sticker {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    border: 2px solid black !important;
+    padding: 20px !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+  }
+}
+
+/* Beautiful custom Dark Mode overrides */
+html.dark {
+  background-color: #0b0f19 !important; /* Deep dark space */
+  color-scheme: dark;
+}
+
+html.dark body {
+  background-color: #0b0f19 !important;
+  color: #f1f5f9 !important;
+}
+
+/* Card backgrounds & components */
+html.dark .bg-white {
+  background-color: #1e293b !important; /* slate-800 */
+  color: #f8fafc !important;
+}
+
+html.dark .bg-slate-50,
+html.dark .bg-gray-50,
+html.dark .bg-gray-100\/50,
+html.dark .bg-gray-50\/50,
+html.dark .bg-slate-50\/50,
+html.dark main.bg-gray-50 {
+  background-color: #0f172a !important; /* slate-900 */
+}
+
+html.dark .bg-gray-100,
+html.dark .bg-slate-100,
+html.dark .bg-slate-200 {
+  background-color: #1e293b !important; /* slate-800 */
+}
+
+/* Text overrides */
+html.dark .text-slate-800,
+html.dark .text-gray-950,
+html.dark .text-gray-900,
+html.dark .text-gray-800,
+html.dark .text-slate-900,
+html.dark .text-gray-700,
+html.dark .text-slate-700,
+html.dark .text-slate-900\/80 {
+  color: #f1f5f9 !important;
+}
+
+html.dark .text-slate-500,
+html.dark .text-gray-500,
+html.dark .text-slate-600,
+html.dark .text-gray-600,
+html.dark .text-slate-600\/90 {
+  color: #cbd5e1 !important; /* slate-300 */
+}
+
+html.dark .text-gray-400,
+html.dark .text-slate-400 {
+  color: #94a3b8 !important; /* slate-400 */
+}
+
+html.dark .text-slate-300,
+html.dark .text-gray-300 {
+  color: #cbd5e1 !important;
+}
+
+/* Border overrides */
+html.dark .border-gray-200,
+html.dark .border-slate-200,
+html.dark .border-slate-100,
+html.dark .border-gray-100,
+html.dark .border-slate-200\/50,
+html.dark .border-red-100\/75,
+html.dark header.border-b,
+html.dark footer.border-t,
+html.dark div.border-b,
+html.dark div.border-t,
+html.dark div.border,
+html.dark table,
+html.dark th,
+html.dark td {
+  border-color: #334155 !important; /* slate-700 */
+}
+
+/* Inputs, textareas, select dropdowns */
+html.dark input,
+html.dark select,
+html.dark textarea {
+  background-color: #1e293b !important;
+  color: #ffffff !important;
+  border-color: #475569 !important;
+}
+
+html.dark input:focus,
+html.dark select:focus,
+html.dark textarea:focus {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.25) !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #64748b !important;
+}
+
+html.dark select option {
+  background-color: #1e293b !important;
+  color: #ffffff !important;
+}
+
+/* Buttons and interaction */
+html.dark button.bg-gray-50,
+html.dark button.bg-white,
+html.dark a.bg-white {
+  background-color: #1e293b !important;
+  color: #ffffff !important;
+  border-color: #334155 !important;
+}
+
+html.dark button.bg-gray-50:hover,
+html.dark button.bg-white:hover {
+  background-color: #334155 !important;
+}
+
+/* Active navigation links / tabs */
+html.dark .bg-red-50\/50 {
+  background-color: rgba(239, 68, 68, 0.15) !important;
+}
+
+html.dark .hover\:bg-gray-50:hover,
+html.dark .hover\:bg-slate-50:hover,
+html.dark .hover\:bg-gray-100:hover {
+  background-color: #334155 !important;
+}
+
+/* Dynamic status capsules */
+html.dark .bg-red-50 {
+  background-color: rgba(239, 68, 68, 0.2) !important;
+  color: #fca5a5 !important;
+}
+html.dark .text-red-700 {
+  color: #fca5a5 !important;
+}
+
+html.dark .bg-emerald-50 {
+  background-color: rgba(16, 185, 129, 0.2) !important;
+  color: #6ee7b7 !important;
+}
+html.dark .text-emerald-700 {
+  color: #6ee7b7 !important;
+}
+
+html.dark .bg-blue-50 {
+  background-color: rgba(59, 130, 246, 0.2) !important;
+  color: #93c5fd !important;
+}
+html.dark .text-blue-700 {
+  color: #93c5fd !important;
+}
+
+html.dark .bg-amber-50 {
+  background-color: rgba(245, 158, 11, 0.2) !important;
+  color: #fde047 !important;
+}
+html.dark .text-amber-700 {
+  color: #fde047 !important;
+}
+
+/* Fix chart colors in Dark Mode */
+html.dark .recharts-default-tooltip {
+  background-color: #1e293b !important;
+  border-color: #475569 !important;
+  color: #ffffff !important;
+}
+
+html.dark .recharts-tooltip-item-list {
+  color: #ffffff !important;
+}
+
+html.dark .recharts-cartesian-grid-horizontal line,
+html.dark .recharts-cartesian-grid-vertical line {
+  stroke: #334155 !important;
+}
+
+html.dark .recharts-text {
+  fill: #94a3b8 !important;
+}
+
+/* Additional specific element styles */
+html.dark .text-gray-600 {
+  color: #cbd5e1 !important;
+}
+
+html.dark .bg-slate-100\/50,
+html.dark .bg-red-50\/50 {
+  background-color: #1e293b !important;
+}
+

@@ -1,0 +1,87 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net - Default Deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Helper Functions ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+
+    function getUserData(userId) {
+      return get(/databases/$(database)/documents/users/$(userId)).data;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && 
+        (
+          ('email' in request.auth.token && (request.auth.token.email == 'souksamai907182@gmail.com' || request.auth.token.email == 'Souksamai907182@gmail.com')) || 
+          ('email' in request.auth.token && (request.auth.token.email == 'admin@example.com' || request.auth.token.email == 'Admin@example.com')) || 
+          request.auth.uid == 'admin_uid_123' ||
+          (exists(/databases/$(database)/documents/users/$(request.auth.uid)) && 
+           getUserData(request.auth.uid).role == 'admin')
+        );
+    }
+
+    // --- Validation Helpers ---
+    function isValidProduct(p) {
+      return p.name is string && p.name.size() > 0 && p.name.size() <= 200 &&
+             p.price is number && p.price >= 0 &&
+             p.description is string && p.description.size() <= 1000 &&
+             p.sku is string && p.sku.size() <= 50 &&
+             p.stock is number && p.stock >= 0 &&
+             (!('userId' in p) || p.userId is string);
+    }
+
+    function isValidOrder(o) {
+      return o.customerName is string && o.customerName.size() > 0 && o.customerName.size() <= 100 &&
+             o.customerPhone is string && o.customerPhone.size() <= 30 &&
+             o.customerAddress is string && o.customerAddress.size() <= 500 &&
+             o.items is list && o.items.size() > 0 && o.items.size() <= 100 &&
+             o.totalAmount is number && o.totalAmount >= 0 &&
+             o.status is string && o.status.size() <= 30 &&
+             o.userId is string;
+    }
+
+    function isValidUser(u) {
+      return u.uid is string && u.uid == request.auth.uid &&
+             u.email is string && u.email.size() <= 100 &&
+             u.displayName is string && u.displayName.size() <= 100 &&
+             u.role is string && (u.role == 'admin' || u.role == 'user') &&
+             u.status is string && (u.status == 'active' || u.status == 'inactive' || u.status == 'suspended');
+    }
+
+    // --- Rules for collections ---
+
+    // Products collection rules
+    match /products/{productId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && isValidProduct(request.resource.data);
+      allow update: if isSignedIn() && isValidProduct(request.resource.data);
+      allow delete: if isSignedIn();
+    }
+
+    // Orders collection rules
+    match /orders/{orderId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && isValidOrder(request.resource.data);
+      allow update: if isSignedIn() && isValidOrder(request.resource.data);
+      allow delete: if isSignedIn();
+    }
+
+    // Users collection rules
+    match /users/{userId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn();
+      allow update: if isSignedIn();
+      allow delete: if isSignedIn() && isAdmin();
+    }
+  }
+}

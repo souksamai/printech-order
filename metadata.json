@@ -1,0 +1,6 @@
+{
+  "name": "ລະບົບຈັດການອໍເດີລູກຄ້າ",
+  "description": "ລະບົບຈັດການອໍເດີລູກຄ້າ 5 ຟັງຊັນຫຼັກ: ພາບລວມ, ສ້າງລາຍການສິນຄ້າ, ສ້າງອໍເດີໃໝ່, ລາຍການອໍເດີ, ພິມໃບຕິດກ່ອງພັດສະດຸ ພ້ອມເຂົ້າສູ່ລະບົບດ້ວຍ Gmail",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
